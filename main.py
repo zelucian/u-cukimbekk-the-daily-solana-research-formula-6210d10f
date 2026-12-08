@@ -21,14 +21,23 @@ FORMULA = (
 )
 
 
-def main() -> None:
-    text = FORMULA.strip()
+def validate_entry(text: str) -> None:
+    """Reject an entry that is empty or outside the 1-600 character limit."""
     assert 1 <= len(text) <= 600, f"entry length {len(text)} out of 1-600"
     assert text.strip(), "entry is only whitespace"
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+
+
+def write_entry(text: str, out_dir: str) -> None:
+    """Write the entry text to <out_dir>/entry.txt, creating out_dir if needed."""
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text)
+
+
+def main() -> None:
+    text = FORMULA.strip()
+    validate_entry(text)
+    write_entry(text, os.environ.get("OUTPUT_DIR", "/output"))
 
 
 if __name__ == "__main__":
